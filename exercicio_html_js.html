@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Validação de Formulário</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2.5rem 2rem;
+      width: 100%;
+      max-width: 420px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      font-size: 1.4rem;
+      color: #1a1a2e;
+      margin-bottom: 0.4rem;
+    }
+
+    .subtitle {
+      font-size: 0.85rem;
+      color: #888;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      margin-bottom: 1.2rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    input[type="number"] {
+      padding: 0.75rem 1rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      color: #1a1a2e;
+      outline: none;
+      transition: border-color 0.25s;
+      width: 100%;
+    }
+
+    input[type="number"]:focus {
+      border-color: #4361ee;
+    }
+
+    button {
+      width: 100%;
+      padding: 0.85rem;
+      background: #4361ee;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 0.5rem;
+      transition: background 0.25s, transform 0.15s;
+    }
+
+    button:hover  { background: #3451d1; }
+    button:active { transform: scale(0.98); }
+
+    /* Mensagens */
+    .message {
+      display: none;
+      margin-top: 1.5rem;
+      padding: 1rem 1.2rem;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-align: center;
+      animation: fadeIn 0.3s ease;
+    }
+
+    .message.success {
+      display: block;
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .message.error {
+      display: block;
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Validação de Campos</h1>
+    <p class="subtitle">O formulário é válido quando B &gt; A</p>
+
+    <form id="myForm" novalidate>
+
+      <div class="form-group">
+        <label for="campoA">Campo A</label>
+        <input type="number" id="campoA" name="campoA" placeholder="Digite um número" required/>
+      </div>
+
+      <div class="form-group">
+        <label for="campoB">Campo B</label>
+        <input type="number" id="campoB" name="campoB" placeholder="Digite um número" required/>
+      </div>
+
+      <button type="submit">Validar</button>
+
+    </form>
+
+    <div id="message" class="message"></div>
+  </div>
+
+  <script>
+    const form    = document.getElementById('myForm');
+    const campoA  = document.getElementById('campoA');
+    const campoB  = document.getElementById('campoB');
+    const message = document.getElementById('message');
+
+    form.addEventListener('submit', function(event) {
+      event.preventDefault();
+
+      const valorA = Number(campoA.value);
+      const valorB = Number(campoB.value);
+
+      // Verifica se os campos foram preenchidos
+      if (campoA.value === '' || campoB.value === '') {
+        message.textContent = '⚠️ Preencha os dois campos antes de validar.';
+        message.className = 'message error';
+        return;
+      }
+
+      // Validação: B deve ser maior que A
+      if (valorB > valorA) {
+        message.textContent = '✅ Formulário válido! O valor de B (' + valorB + ') é maior que o valor de A (' + valorA + ').';
+        message.className = 'message success';
+      } else {
+        message.textContent = '❌ Formulário inválido! O valor de B (' + valorB + ') não é maior que o valor de A (' + valorA + ').';
+        message.className = 'message error';
+      }
+    });
+  </script>
+
+</body>
+</html>
